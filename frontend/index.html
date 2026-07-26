@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orbit — Job Application Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-orb"></span>
+      <span class="brand-name">Orbit</span>
+      <span class="brand-tag">job tracker</span>
+    </div>
+    <button id="openFormBtn" class="btn-primary">+ Log Application</button>
+  </header>
+
+  <div class="layout">
+
+    <!-- ===== Left stats panel ===== -->
+    <aside class="panel">
+      <h2 class="panel-title">Mission Stats</h2>
+
+      <div class="stat-card">
+        <span class="stat-number" id="statTotal">0</span>
+        <span class="stat-label">Total Applications</span>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-mini">
+          <span class="dot dot-applied"></span>
+          <span id="statApplied">0</span> Applied
+        </div>
+        <div class="stat-mini">
+          <span class="dot dot-interview"></span>
+          <span id="statInterview">0</span> Interview
+        </div>
+        <div class="stat-mini">
+          <span class="dot dot-offer"></span>
+          <span id="statOffer">0</span> Offer
+        </div>
+        <div class="stat-mini">
+          <span class="dot dot-rejected"></span>
+          <span id="statRejected">0</span> Rejected
+        </div>
+      </div>
+
+      <h2 class="panel-title panel-title-spaced">Filter by Status</h2>
+      <div class="filter-list" id="filterList">
+        <button class="filter-btn active" data-status="All">All</button>
+        <button class="filter-btn" data-status="Applied">Applied</button>
+        <button class="filter-btn" data-status="Interview">Interview</button>
+        <button class="filter-btn" data-status="Offer">Offer</button>
+        <button class="filter-btn" data-status="Rejected">Rejected</button>
+      </div>
+    </aside>
+
+    <!-- ===== Main content: job cards ===== -->
+    <main class="main">
+      <div class="main-header">
+        <h1>Application Log</h1>
+        <input type="text" id="searchInput" placeholder="Search by company or role..." />
+      </div>
+
+      <div id="jobGrid" class="job-grid">
+        <!-- Job cards get inserted here by JavaScript -->
+      </div>
+
+      <p id="emptyState" class="empty-state" hidden>
+        🚀 No applications yet. Click <strong>"+ Log Application"</strong> to add your first one.
+      </p>
+    </main>
+
+  </div>
+
+  <!-- ===== Add / Edit Job Modal ===== -->
+  <div id="jobModal" class="modal-overlay" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Log New Application</h2>
+        <button id="closeFormBtn" class="btn-close">&times;</button>
+      </div>
+
+      <form id="jobForm">
+        <input type="hidden" id="jobId" />
+
+        <label>
+          Company *
+          <input type="text" id="company" required placeholder="e.g. Google" />
+        </label>
+
+        <label>
+          Role / Position *
+          <input type="text" id="role" required placeholder="e.g. Frontend Developer" />
+        </label>
+
+        <label>
+          Location
+          <input type="text" id="location" placeholder="e.g. Remote / Bangalore" />
+        </label>
+
+        <label>
+          Job Link
+          <input type="url" id="link" placeholder="https://..." />
+        </label>
+
+        <label>
+          Status
+          <select id="status">
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </label>
+
+        <label>
+          Applied Date
+          <input type="date" id="appliedDate" />
+        </label>
+
+        <label>
+          Notes
+          <textarea id="notes" rows="3" placeholder="Referral, recruiter name, interview rounds..."></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelBtn" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Save Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

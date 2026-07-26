@@ -1,0 +1,449 @@
+/* =========================================================
+   Orbit — Job Tracker
+   Theme: "Mission Control" — deep navy background with
+   an electric cyan-blue accent, inspired by satellite /
+   flight-tracker dashboards.
+   ========================================================= */
+
+:root {
+  --bg-deep: #071226;
+  --bg-panel: #0d1c36;
+  --blue-electric: #3fd0ff;
+  --blue-mid: #2c6ee0;
+  --blue-soft: #7ea6ff;
+  --text-main: #eaf2ff;
+  --text-dim: #93a7c9;
+  --border-line: rgba(63, 208, 255, 0.18);
+
+  --status-applied: #3fd0ff;
+  --status-interview: #ffb648;
+  --status-offer: #4ce6a4;
+  --status-rejected: #ff5d7a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background:
+    radial-gradient(circle at 15% 0%, #103457 0%, transparent 45%),
+    radial-gradient(circle at 100% 20%, #0b2440 0%, transparent 40%),
+    var(--bg-deep);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* ===== Top bar ===== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--border-line);
+  background: rgba(7, 18, 38, 0.85);
+  backdrop-filter: blur(6px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-orb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #bdf3ff, var(--blue-electric) 60%, var(--blue-mid));
+  box-shadow: 0 0 12px 2px rgba(63, 208, 255, 0.7);
+}
+
+.brand-name {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.brand-tag {
+  font-size: 12px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  border-left: 1px solid var(--border-line);
+  padding-left: 10px;
+}
+
+/* ===== Layout ===== */
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+  padding: 24px 28px 60px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+@media (max-width: 850px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Side panel ===== */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-line);
+  border-radius: 14px;
+  padding: 20px;
+  height: fit-content;
+}
+
+.panel-title {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-dim);
+  margin: 0 0 14px;
+}
+
+.panel-title-spaced {
+  margin-top: 26px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, rgba(63, 208, 255, 0.12), rgba(44, 110, 224, 0.08));
+  border: 1px solid var(--border-line);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.stat-number {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--blue-electric);
+  text-shadow: 0 0 18px rgba(63, 208, 255, 0.5);
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
+.stat-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-mini {
+  font-size: 13px;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-applied { background: var(--status-applied); }
+.dot-interview { background: var(--status-interview); }
+.dot-offer { background: var(--status-offer); }
+.dot-rejected { background: var(--status-rejected); }
+
+.filter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-btn {
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-dim);
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13.5px;
+  transition: all 0.15s ease;
+}
+
+.filter-btn:hover {
+  background: rgba(63, 208, 255, 0.08);
+  color: var(--text-main);
+}
+
+.filter-btn.active {
+  background: rgba(63, 208, 255, 0.15);
+  border-color: var(--border-line);
+  color: var(--blue-electric);
+  font-weight: 600;
+}
+
+/* ===== Main content ===== */
+.main-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.main-header h1 {
+  font-size: 24px;
+  margin: 0;
+}
+
+#searchInput {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-line);
+  color: var(--text-main);
+  padding: 10px 14px;
+  border-radius: 10px;
+  min-width: 260px;
+  outline: none;
+}
+
+#searchInput:focus {
+  border-color: var(--blue-electric);
+}
+
+.job-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.job-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-line);
+  border-radius: 14px;
+  padding: 18px;
+  position: relative;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.job-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--blue-electric);
+}
+
+.job-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.job-company {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.job-role {
+  font-size: 13.5px;
+  color: var(--blue-soft);
+  margin-top: 2px;
+}
+
+.status-pill {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.status-Applied { background: rgba(63, 208, 255, 0.15); color: var(--status-applied); }
+.status-Interview { background: rgba(255, 182, 72, 0.15); color: var(--status-interview); }
+.status-Offer { background: rgba(76, 230, 164, 0.15); color: var(--status-offer); }
+.status-Rejected { background: rgba(255, 93, 122, 0.15); color: var(--status-rejected); }
+
+.job-meta {
+  font-size: 12.5px;
+  color: var(--text-dim);
+  margin: 4px 0;
+}
+
+.job-notes {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-top: 10px;
+  border-top: 1px dashed var(--border-line);
+  padding-top: 10px;
+}
+
+.job-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.job-actions button {
+  flex: 1;
+  padding: 7px;
+  border-radius: 8px;
+  border: 1px solid var(--border-line);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 12.5px;
+  transition: all 0.15s ease;
+}
+
+.job-actions button:hover {
+  color: var(--text-main);
+  border-color: var(--blue-electric);
+}
+
+.job-actions .delete-btn:hover {
+  color: var(--status-rejected);
+  border-color: var(--status-rejected);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-dim);
+  margin-top: 60px;
+  font-size: 15px;
+}
+
+/* ===== Buttons ===== */
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue-electric), var(--blue-mid));
+  color: #041526;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(63, 208, 255, 0.3);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-dim);
+  border: 1px solid var(--border-line);
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  color: var(--text-main);
+}
+
+/* ===== Modal ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 9, 20, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+/* IMPORTANT: without this rule, the browser's default handling of the
+   "hidden" attribute gets overridden by "display: flex" above, so the
+   modal would never actually disappear when Cancel / X is clicked. */
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-line);
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 0 40px rgba(63, 208, 255, 0.15);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modal-header h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.btn-close:hover {
+  color: var(--text-main);
+}
+
+#jobForm label {
+  display: block;
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+}
+
+#jobForm input,
+#jobForm select,
+#jobForm textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-line);
+  border-radius: 8px;
+  color: var(--text-main);
+  font-size: 14px;
+  outline: none;
+  font-family: inherit;
+}
+
+#jobForm input:focus,
+#jobForm select:focus,
+#jobForm textarea:focus {
+  border-color: var(--blue-electric);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
